@@ -7,8 +7,7 @@ const connectDB = async () => {
     await mongoose.connect(MONGODB_URI);
     console.log('Successfully connected to MongoDB.');
   } catch (error) {
-    console.error('MongoDB connection error:', error.message);
-    console.log('Server continuing in Local Fallback mode without database...');
+    process.exit(1);
   }
 };
 

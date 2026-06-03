@@ -4,101 +4,16 @@ import CreatePost from './components/CreatePost';
 import PostCard from './components/PostCard';
 import Profile from './components/Profile';
 
-// Curated portraits from Unsplash to match the Google Stitch design screenshot
-export const PORTRAITS = {
-  active: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop', // default active user (portrait of a professional woman/man)
-  elena: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop',
-  marcus: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop',
-  sarah: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop',
-  david: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop'
-};
-
-const DEFAULT_ACCOUNTS = [
-  { id: 'user-1', name: 'Elena Rodriguez', email: 'elena@pulse.com', password: '123', avatar: PORTRAITS.elena, bio: 'Photographer & explorer. Finding peace in wild places. 🏔️✨' },
-  { id: 'user-2', name: 'Marcus Chen', email: 'marcus@pulse.com', password: '123', avatar: PORTRAITS.marcus, bio: 'UI Designer & Thinker. Predicting the future by creating it.' },
-  { id: 'user-3', name: 'Sarah Johnson', email: 'sarah@pulse.com', password: '123', avatar: PORTRAITS.sarah, bio: 'Team lead & Tech builder. Always brewing exciting things. 🚀' },
-  { id: 'user-4', name: 'David Kim', email: 'david@pulse.com', password: '123', avatar: PORTRAITS.david, bio: 'Visual artist and writer. Chasing digital aesthetics.' }
-];
-
-const DEFAULT_POSTS = [
-  {
-    id: 'post-1',
-    userId: 'user-1',
-    author: 'Elena Rodriguez',
-    avatar: PORTRAITS.elena,
-    content: 'Chasing sunsets and finding peace in the mountains. 🏔️✨ #adventure #nature',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop', // Mountain lake sunset
-    baseLikes: 1200,
-    likes: [],
-    baseComments: 48,
-    comments: [
-      { id: 'c-1', userId: 'user-2', author: 'Marcus Chen', avatar: PORTRAITS.marcus, text: 'This reflection is flawless, Elena!', timestamp: new Date(Date.now() - 3600000).toISOString() }
-    ],
-    timestamp: new Date(Date.now() - 3600000 * 2).toISOString() // 2 hours ago
-  },
-  {
-    id: 'post-2',
-    userId: 'user-2',
-    author: 'Marcus Chen',
-    avatar: PORTRAITS.marcus,
-    isQuote: true,
-    content: '“The best way to predict the future is to create it.”',
-    baseLikes: 856,
-    likes: [],
-    baseComments: 12,
-    comments: [],
-    timestamp: new Date(Date.now() - 3600000 * 5).toISOString() // 5 hours ago
-  },
-  {
-    id: 'post-3',
-    userId: 'user-3',
-    author: 'Sarah Johnson',
-    avatar: PORTRAITS.sarah,
-    content: 'Exciting things are brewing with the team this week! Can\'t wait to share what we\'ve been working on. 🚀',
-    collage: [
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=500&auto=format&fit=crop', // Clean workspace office
-      'https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?q=80&w=500&auto=format&fit=crop', // Meeting group
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=500&auto=format&fit=crop'  // Team hands stack
-    ],
-    baseLikes: 2400,
-    likes: [],
-    baseComments: 156,
-    comments: [],
-    timestamp: new Date(Date.now() - 86400000).toISOString() // Yesterday
-  }
-];
-
 function App() {
-  const [accounts, setAccounts] = useState(() => {
-    const saved = localStorage.getItem('pulse_accounts');
-    return saved ? JSON.parse(saved) : DEFAULT_ACCOUNTS;
-  });
-
-  const [posts, setPosts] = useState(() => {
-    const saved = localStorage.getItem('pulse_posts');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        return parsed.map((p) => ({
-          ...p,
-          likes: Array.isArray(p.likes) ? p.likes : [],
-          comments: Array.isArray(p.comments) ? p.comments : []
-        }));
-      } catch (e) {
-        return DEFAULT_POSTS;
-      }
-    }
-    return DEFAULT_POSTS;
-  });
+  const [accounts, setAccounts] = useState([]);
+  const [posts, setPosts] = useState([]);
 
   const [activeUser, setActiveUser] = useState(() => {
     const saved = localStorage.getItem('pulse_active_user');
     return saved ? JSON.parse(saved) : null;
   });
 
-  // currentTab: 'home', 'create', 'profile'
   const [currentTab, setCurrentTab] = useState('home');
-  // viewedProfileUser: user object if looking at another user profile
   const [viewedProfileUser, setViewedProfileUser] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
 
@@ -109,14 +24,6 @@ function App() {
     }
   }, [toastMessage]);
 
-  // Synchronize localStorage
-  useEffect(() => {
-    localStorage.setItem('pulse_accounts', JSON.stringify(accounts));
-  }, [accounts]);
-
-  useEffect(() => {
-    localStorage.setItem('pulse_posts', JSON.stringify(posts));
-  }, [posts]);
 
   useEffect(() => {
     if (activeUser) {
@@ -141,7 +48,7 @@ function App() {
         }));
         setPosts(mapped);
       } catch (err) {
-        console.warn('Could not load MVC feed, falling back to local posts storage:', err.message);
+        setToastMessage('Could not load feed from server');
       }
     };
     fetchFeed();
@@ -195,10 +102,9 @@ function App() {
 
       setPosts((prev) => [saved, ...prev]);
     } catch (err) {
-      console.warn('API Post creation failed, using LocalStorage fallback:', err.message);
-      setPosts((prev) => [newPost, ...prev]);
+      setToastMessage(err.message || 'Post creation failed');
     }
-    setCurrentTab('home'); // Redirect to feed
+    setCurrentTab('home');
   };
 
   const handleLike = async (postId) => {
@@ -209,7 +115,6 @@ function App() {
       const token = localStorage.getItem('pulse_jwt_token');
       if (!token) throw new Error('No JWT token found');
 
-      // Optimistically toggle locally first for a premium responsive feel
       setPosts((prevPosts) =>
         prevPosts.map((post) => {
           if (post.id !== postId) return post;
@@ -240,7 +145,6 @@ function App() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to like');
 
-      // Re-sync state with accurate database array
       setPosts((prevPosts) =>
         prevPosts.map((post) => {
           if (post.id !== postId) return post;
@@ -248,7 +152,7 @@ function App() {
         })
       );
     } catch (err) {
-      console.warn('API Like failed, falling back to local toggle:', err.message);
+      setToastMessage('Failed to like post');
     }
   };
 
@@ -282,13 +186,7 @@ function App() {
         })
       );
     } catch (err) {
-      console.warn('API Comment failed, falling back to local comment:', err.message);
-      setPosts((prevPosts) =>
-        prevPosts.map((post) => {
-          if (post.id !== postId) return post;
-          return { ...post, comments: [...post.comments, comment] };
-        })
-      );
+      setToastMessage('Failed to add comment');
     }
   };
 
@@ -297,9 +195,8 @@ function App() {
       const token = localStorage.getItem('pulse_jwt_token');
       if (!token) throw new Error('No active user token');
 
-      // Optimistically remove from state
       setPosts((prevPosts) => prevPosts.filter((post) => post.id !== postId));
-      setToastMessage('Deleting post... 🗑️');
+      setToastMessage('Deleting post...');
 
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const res = await fetch(`${apiUrl}/api/posts/${postId}`, {
@@ -312,28 +209,9 @@ function App() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to delete post');
 
-      setToastMessage('Post deleted successfully from MongoDB! 🗑️✨');
+      setToastMessage('Post deleted successfully');
     } catch (err) {
-      console.warn('API Post Delete failed:', err.message);
-      setToastMessage(`Delete failed: ${err.message}`);
-      
-      // Self-healing: Re-fetch feed to recover state
-      try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-        const res = await fetch(`${apiUrl}/api/posts`);
-        if (res.ok) {
-          const data = await res.json();
-          const mapped = data.map((p) => ({
-            ...p,
-            id: p._id || p.id,
-            likes: Array.isArray(p.likes) ? p.likes : [],
-            comments: Array.isArray(p.comments) ? p.comments.map(c => ({ ...c, id: c._id || c.id })) : []
-          }));
-          setPosts(mapped);
-        }
-      } catch (e) {
-        console.error('Recover fetch failed:', e);
-      }
+      setToastMessage('Failed to delete post');
     }
   };
 
@@ -346,7 +224,6 @@ function App() {
       setViewedProfileUser(updatedUser);
     }
 
-    // Propagate profile details to existing posts and comments
     setPosts((prevPosts) =>
       prevPosts.map((post) => {
         let updatedPost = { ...post };
@@ -379,7 +256,6 @@ function App() {
     setCurrentTab('home');
   };
 
-  // If not logged in, render Auth flow
   if (!activeUser) {
     return (
       <div className="app-shell">
@@ -392,14 +268,12 @@ function App() {
     );
   }
 
-  // Active user posts
   const activeUserPosts = posts.filter((p) => p.userId === activeUser.id);
   const activeUserLikes = activeUserPosts.reduce((acc, curr) => acc + curr.likes.length + (curr.baseLikes || 0), 0);
 
   return (
     <div className="app-shell">
       
-      {/* Header Bar */}
       <header className="app-header">
         <div className="header-avatar" onClick={() => handleViewProfile(activeUser)} title="View Profile">
           <img src={activeUser.avatar} alt="Me" />
@@ -425,14 +299,11 @@ function App() {
         </div>
       </header>
 
-      {/* Main Content Area */}
       <div className="app-content">
         
         {currentTab === 'home' && (
           <>
-            {/* Stories Horizontal Scrolling */}
             <div className="stories-container">
-              {/* Active user Story item */}
               <div className="story-item" onClick={() => handleViewProfile(activeUser)}>
                 <div className="story-ring active-blue">
                   <div className="story-avatar">
@@ -442,7 +313,6 @@ function App() {
                 <div className="story-name">Your Story</div>
               </div>
 
-              {/* Other seeded user stories */}
               {accounts.map((acc, index) => (
                 <div key={acc.id} className="story-item" onClick={() => handleViewProfile(acc)}>
                   <div className={`story-ring ${index === 0 ? 'active-gradient' : 'active-blue'}`}>
@@ -455,7 +325,6 @@ function App() {
               ))}
             </div>
 
-            {/* Posts Feed */}
             {posts.map((post) => (
               <PostCard
                 key={post.id}
@@ -472,7 +341,6 @@ function App() {
               />
             ))}
             
-            {/* Floating Action Button (FAB) */}
             <button
               className="floating-plus-btn"
               onClick={() => setCurrentTab('create')}
@@ -508,7 +376,6 @@ function App() {
 
       </div>
 
-      {/* Bottom Navigation Fixed */}
       <nav className="bottom-nav">
         <div
           className={`bottom-nav-item ${currentTab === 'home' ? 'active' : ''}`}

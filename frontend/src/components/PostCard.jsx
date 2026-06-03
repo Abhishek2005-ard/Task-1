@@ -30,7 +30,7 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
       const seconds = Math.floor((new Date() - date) / 1000);
       
       let interval = Math.floor(seconds / 31536000);
-      if (interval >= 1) return `${interval} hours ago`; // simplified for screenshot matches
+      if (interval >= 1) return `${interval} hours ago`;
       
       interval = Math.floor(seconds / 2592000);
       if (interval >= 1) return `${interval} months ago`;
@@ -67,7 +67,6 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
     setCommentText('');
   };
 
-  // Highlights hashtags in caption
   const renderCaptionWithTags = (text) => {
     if (!text) return null;
     const words = text.split(' ');
@@ -135,7 +134,6 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
 
   return (
     <div className="pulse-card">
-      {/* Header */}
       <div className="card-header">
         <div className="author-section" onClick={() => onViewProfile(post.author)} style={{ cursor: 'pointer' }}>
           <div className="author-avatar">
@@ -172,14 +170,12 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
         </div>
       </div>
 
-      {/* Main post representation depending on type */}
       {post.isQuote ? (
         <div className="quote-card-body">
           <p className="quote-text">{post.content}</p>
         </div>
       ) : (
         <>
-          {/* Collage representation */}
           {post.collage && post.collage.length >= 3 ? (
             <div className="image-collage-grid">
               <div className="collage-item large">
@@ -201,7 +197,6 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
             )
           )}
 
-          {/* Standard Text Caption */}
           {post.content && (
             <div className="post-caption">
               <span className="author-name" onClick={() => onViewProfile(post.author)} style={{ cursor: 'pointer', marginRight: '6px' }}>
@@ -213,7 +208,6 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
         </>
       )}
 
-      {/* Action Footer */}
       <div className="card-actions-row">
         <button
           className={`pulse-action-btn ${hasLiked ? 'liked' : ''}`}
@@ -274,39 +268,16 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
         )}
       </div>
 
-      {/* Likers List */}
       {Array.isArray(post.likes) && post.likes.length > 0 && (
         <div className="likers-names-row" style={{ padding: '8px 16px 2px 16px', fontSize: '12px', color: 'var(--text-muted)', display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
           Liked by <strong style={{ color: 'var(--text-dark)' }}>{post.likes.map(like => typeof like === 'object' && like ? like.name : 'Someone').join(', ')}</strong>
         </div>
       )}
 
-      {/* Comments Section */}
       {showComments && (
         <div className="pulse-comments-box">
           {(post.comments || []).length > 0 || (post.baseComments && (post.comments || []).length === 0) ? (
             <div className="pulse-comment-list">
-              {/* Seeded mock comment displays */}
-              {post.id === 'post-1' && (post.comments || []).length === 1 && (
-                <>
-                  <div className="pulse-comment-item">
-                    <span className="comment-author-name">Sarah Johnson</span>
-                    <span className="comment-body-text">Absolutely incredible view! 🌄</span>
-                  </div>
-                  <div className="pulse-comment-item">
-                    <span className="comment-author-name">David Kim</span>
-                    <span className="comment-body-text">What lens did you use to shoot this?</span>
-                  </div>
-                </>
-              )}
-              {post.id === 'post-3' && (
-                <div className="pulse-comment-item">
-                  <span className="comment-author-name">Elena Rodriguez</span>
-                  <span className="comment-body-text">Looks like an amazing planning session! 🚀</span>
-                </div>
-              )}
-
-              {/* Dynamic Comments */}
               {(post.comments || []).map((comment) => (
                 <div key={comment.id} className="pulse-comment-item">
                   <span className="comment-author-name">{comment.author}</span>
@@ -321,7 +292,6 @@ export default function PostCard({ post, activeUser, onLike, onAddComment, onVie
             </div>
           )}
 
-          {/* Comment Form */}
           <form onSubmit={handleCommentSubmit} className="pulse-comment-form">
             <input
               type="text"

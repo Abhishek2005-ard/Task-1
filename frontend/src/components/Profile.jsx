@@ -19,11 +19,9 @@ export default function Profile({ profileUser, activeUser, posts, accounts, onLi
   const [editBio, setEditBio] = useState(profileUser.bio);
   const [editAvatar, setEditAvatar] = useState(profileUser.avatar);
 
-  // Filter posts by this user
   const userPosts = posts.filter((p) => p.userId === profileUser.id);
   const totalPosts = userPosts.length;
   
-  // Total likes received on their posts (base + dynamic)
   const totalLikesReceived = userPosts.reduce((acc, curr) => acc + curr.likes.length + (curr.baseLikes || 0), 0);
 
   const handleSave = (e) => {
@@ -45,7 +43,6 @@ export default function Profile({ profileUser, activeUser, posts, accounts, onLi
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
       
-      {/* Profile Header Stats Card */}
       <div className="pulse-card profile-stats-card">
         <div className="profile-avatar-large">
           <img src={profileUser.avatar} alt={profileUser.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
@@ -87,7 +84,6 @@ export default function Profile({ profileUser, activeUser, posts, accounts, onLi
         </div>
       </div>
 
-      {/* Explorer Discover Ring (Horizontal navigation inside profile tab) */}
       <div className="pulse-card" style={{ padding: '14px 16px' }}>
         <div className="form-label" style={{ marginBottom: '10px' }}>Discover Other Accounts</div>
         <div style={{ display: 'flex', gap: '12px', overflowX: 'auto', scrollbarWidth: 'none' }}>
@@ -111,7 +107,6 @@ export default function Profile({ profileUser, activeUser, posts, accounts, onLi
         </div>
       </div>
 
-      {/* User's Post Feed */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <h3 style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', paddingLeft: '4px' }}>
           {isOwnProfile ? 'Your Feed' : `${profileUser.name.split(' ')[0]}'s Feed`}
@@ -144,7 +139,6 @@ export default function Profile({ profileUser, activeUser, posts, accounts, onLi
         )}
       </div>
 
-      {/* Edit Profile Modal Dialog */}
       {isEditing && (
         <div className="pulse-modal-backdrop">
           <div className="pulse-modal-body">

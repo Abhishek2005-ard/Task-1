@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import './CreatePost.css';
 
 export default function CreatePost({ activeUser, onAddPost, onCancel }) {
-  const [postType, setPostType] = useState('image'); // 'image' or 'quote'
+  const [postType, setPostType] = useState('image');
   const [caption, setCaption] = useState('');
   const [image, setImage] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
@@ -45,7 +45,6 @@ export default function CreatePost({ activeUser, onAddPost, onCancel }) {
     if (postType === 'quote') {
       if (!quoteText.trim()) return;
       newPost.isQuote = true;
-      // Add smart curly quotes if not present
       let finalQuote = quoteText.trim();
       if (!finalQuote.startsWith('“') && !finalQuote.startsWith('"')) {
         finalQuote = `“${finalQuote}`;
@@ -77,7 +76,6 @@ export default function CreatePost({ activeUser, onAddPost, onCancel }) {
         </button>
       </div>
 
-      {/* Post Type Toggles */}
       <div className="post-type-selector">
         <button
           type="button"
@@ -167,7 +165,6 @@ export default function CreatePost({ activeUser, onAddPost, onCancel }) {
                 </div>
               </div>
 
-              {/* Upload image preview */}
               {image && (
                 <div style={{ position: 'relative', marginTop: '12px', borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', maxHeight: '200px' }}>
                   <img src={image} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

@@ -1,8 +1,5 @@
 import Post from '../models/Post.js';
 
-// @desc    Get all posts for the public feed
-// @route   GET /api/posts
-// @access  Public
 export const getPosts = async (req, res) => {
   try {
     const posts = await Post.find().populate('likes', 'name email avatar').sort({ timestamp: -1 });
@@ -13,14 +10,10 @@ export const getPosts = async (req, res) => {
   }
 };
 
-// @desc    Create a new post
-// @route   POST /api/posts
-// @access  Private
 export const createPost = async (req, res) => {
   try {
     const { content, image, isQuote } = req.body;
 
-    // Check that at least content or image is provided (not both empty)
     if (!isQuote && !content?.trim() && !image) {
       return res.status(400).json({ error: 'Post must contain either text content or an image asset.' });
     }
@@ -49,9 +42,6 @@ export const createPost = async (req, res) => {
   }
 };
 
-// @desc    Toggle post like state
-// @route   POST /api/posts/:id/like
-// @access  Private
 export const toggleLike = async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
@@ -63,16 +53,13 @@ export const toggleLike = async (req, res) => {
     const likeIndex = post.likes.indexOf(userId);
 
     if (likeIndex >= 0) {
-      // Already liked, remove the like
       post.likes.splice(likeIndex, 1);
     } else {
-      // Not liked, add the like
       post.likes.push(userId);
     }
 
     await post.save();
     
-    // Fetch and populate likes array
     const populatedPost = await Post.findById(post._id).populate('likes', 'name email avatar');
     res.status(200).json({ likes: populatedPost.likes });
 
@@ -82,9 +69,6 @@ export const toggleLike = async (req, res) => {
   }
 };
 
-// @desc    Add a comment to a post
-// @route   POST /api/posts/:id/comment
-// @access  Private
 export const addComment = async (req, res) => {
   try {
     const { text } = req.body;
@@ -108,7 +92,6 @@ export const addComment = async (req, res) => {
     post.comments.push(newComment);
     await post.save();
     
-    // Return the added comment or full comments list
     res.status(201).json(post.comments[post.comments.length - 1]);
 
   } catch (error) {
@@ -117,9 +100,6 @@ export const addComment = async (req, res) => {
   }
 };
 
-// @desc    Delete a post
-// @route   DELETE /api/posts/:id
-// @access  Private
 export const deletePost = async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
@@ -127,7 +107,6 @@ export const deletePost = async (req, res) => {
       return res.status(404).json({ error: 'Post not found.' });
     }
 
-    // Verify authorship
     const postUserId = post.userId ? post.userId.toString() : '';
     const reqUserId = req.user._id ? req.user._id.toString() : '';
 

@@ -4,9 +4,6 @@ import User from '../models/User.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'pulse_cosmic_secret_key';
 
-// @desc    Register new user
-// @route   POST /api/auth/signup
-// @access  Public
 export const signup = async (req, res) => {
   try {
     const { name, email, password, avatar, bio } = req.body;
@@ -50,9 +47,6 @@ export const signup = async (req, res) => {
   }
 };
 
-// @desc    Authenticate user & return token
-// @route   POST /api/auth/login
-// @access  Public
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
