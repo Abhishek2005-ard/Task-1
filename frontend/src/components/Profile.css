@@ -1,0 +1,138 @@
+/* Profile Tab Styles */
+.profile-stats-card {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-avatar-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--bg-page);
+  border: 2px solid var(--brand-violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-details {
+  flex-grow: 1;
+}
+
+.profile-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.profile-bio {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.pulse-stat-grid {
+  display: flex;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.pulse-stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.pulse-stat-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.pulse-stat-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Edit Profile Modal */
+.pulse-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 16px;
+}
+
+.pulse-modal-body {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.modal-actions-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.pulse-btn {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.pulse-btn-primary {
+  background: var(--brand-violet);
+  color: #ffffff;
+}
+
+.pulse-btn-primary:hover {
+  background: var(--brand-violet-active);
+}
+
+.pulse-btn-secondary {
+  background: var(--bg-page);
+  color: var(--text-dark);
+}
+
+.pulse-btn-secondary:hover {
+  background: #e2e2e9;
+}

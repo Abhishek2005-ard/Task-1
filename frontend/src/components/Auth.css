@@ -1,0 +1,74 @@
+/* Auth views inside shell */
+.auth-panel {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.auth-panel h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brand-violet-active);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.auth-panel p {
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+/* Avatar selectors */
+.avatar-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.avatar-grid-btn {
+  font-size: 24px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.avatar-grid-btn.active {
+  border-color: var(--brand-violet);
+  background: var(--brand-violet-light);
+}
+
+/* Seed accounts login list */
+.seed-logins-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.seed-login-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.seed-login-item:hover {
+  background: var(--bg-page);
+  border-color: var(--brand-violet);
+}
