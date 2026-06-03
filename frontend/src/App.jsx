@@ -129,7 +129,8 @@ function App() {
   useEffect(() => {
     const fetchFeed = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/posts');
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const res = await fetch(`${apiUrl}/api/posts`);
         if (!res.ok) throw new Error('Failed to reach REST API');
         const data = await res.json();
         const mapped = data.map((p) => ({
@@ -168,7 +169,8 @@ function App() {
       const token = localStorage.getItem('pulse_jwt_token');
       if (!token) throw new Error('No active user token');
 
-      const res = await fetch('http://localhost:5000/api/posts', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${apiUrl}/api/posts`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -227,7 +229,8 @@ function App() {
         })
       );
 
-      const res = await fetch(`http://localhost:5000/api/posts/${postId}/like`, {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${apiUrl}/api/posts/${postId}/like`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -254,7 +257,8 @@ function App() {
       const token = localStorage.getItem('pulse_jwt_token');
       if (!token) throw new Error('No JWT token found');
 
-      const res = await fetch(`http://localhost:5000/api/posts/${postId}/comment`, {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${apiUrl}/api/posts/${postId}/comment`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -297,7 +301,8 @@ function App() {
       setPosts((prevPosts) => prevPosts.filter((post) => post.id !== postId));
       setToastMessage('Deleting post... 🗑️');
 
-      const res = await fetch(`http://localhost:5000/api/posts/${postId}`, {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${apiUrl}/api/posts/${postId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -314,7 +319,8 @@ function App() {
       
       // Self-healing: Re-fetch feed to recover state
       try {
-        const res = await fetch('http://localhost:5000/api/posts');
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const res = await fetch(`${apiUrl}/api/posts`);
         if (res.ok) {
           const data = await res.json();
           const mapped = data.map((p) => ({

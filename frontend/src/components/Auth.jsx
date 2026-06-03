@@ -40,9 +40,10 @@ export default function Auth({ accounts, onLogin, onRegister }) {
 
     try {
       // 1. Try hitting the Node.js Express server + MongoDB backend
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       const endpoint = isRegistering
-        ? 'http://localhost:5000/api/auth/signup'
-        : 'http://localhost:5000/api/auth/login';
+        ? `${apiUrl}/api/auth/signup`
+        : `${apiUrl}/api/auth/login`;
 
       const payload = isRegistering
         ? { name: username.trim(), email: email.toLowerCase().trim(), password, avatar, bio: bio.trim() }
@@ -115,7 +116,8 @@ export default function Auth({ accounts, onLogin, onRegister }) {
     
     try {
       // 1. Attempt dynamic login on backend
-      let response = await fetch('http://localhost:5000/api/auth/login', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      let response = await fetch(`${apiUrl}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -125,7 +127,7 @@ export default function Auth({ accounts, onLogin, onRegister }) {
 
       if (!response.ok) {
         // 2. If user doesn't exist yet on MongoDB, auto-register them
-        response = await fetch('http://localhost:5000/api/auth/signup', {
+        response = await fetch(`${apiUrl}/api/auth/signup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
